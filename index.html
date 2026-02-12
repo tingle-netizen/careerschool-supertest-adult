@@ -1,0 +1,804 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <title>舒伯生涯VIP · 家长焦虑诊断</title>
+  <!-- html2canvas 用于长图生成 -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    body {
+      background-color: #FFEFE0;  /* 柔和的橙底 */
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-start;
+      padding: 16px 12px 40px;
+      min-height: 100vh;
+    }
+
+    .main-app {
+      max-width: 500px;
+      width: 100%;
+      background-color: white;
+      border-radius: 36px 36px 28px 28px;
+      box-shadow: 0 16px 32px rgba(255, 110, 30, 0.12);
+      overflow: hidden;
+      padding: 24px 20px 30px;
+      border: 1px solid rgba(255, 140, 60, 0.20);
+    }
+
+    /* 标题区 — 活力橙 */
+    .hero {
+      background: linear-gradient(145deg, #FF8A4C, #FF6B3B);
+      margin: -24px -20px 20px -20px;
+      padding: 28px 24px 20px;
+      color: white;
+      border-bottom-left-radius: 32px;
+      border-bottom-right-radius: 32px;
+      box-shadow: 0 8px 0 #E54C1E;
+    }
+
+    .vip-tag {
+      display: inline-block;
+      background: rgba(255,255,255,0.2);
+      backdrop-filter: blur(4px);
+      padding: 6px 16px;
+      border-radius: 50px;
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 1px;
+      margin-bottom: 12px;
+      border: 1px solid rgba(255,255,255,0.3);
+    }
+
+    .hero h1 {
+      font-size: 26px;
+      font-weight: 800;
+      line-height: 1.2;
+      margin-bottom: 6px;
+      text-shadow: 0 2px 2px rgba(0,0,0,0.05);
+    }
+
+    .hero p {
+      font-size: 15px;
+      opacity: 0.95;
+      font-weight: 400;
+    }
+
+    /* 题目卡片 — 清爽白+橙边 */
+    .question-section {
+      margin-top: 8px;
+      margin-bottom: 24px;
+    }
+
+    .section-title {
+      font-size: 18px;
+      font-weight: 700;
+      color: #3A2C1B;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+    .section-title span {
+      background: #FFE4D6;
+      padding: 6px 14px;
+      border-radius: 40px;
+      font-size: 14px;
+      color: #C5441E;
+    }
+
+    .question-card {
+      background: white;
+      border-radius: 24px;
+      padding: 18px 18px 12px;
+      margin-bottom: 16px;
+      box-shadow: 0 4px 10px rgba(255, 120, 30, 0.08);
+      border: 1.5px solid #FFDAC2;
+      transition: all 0.1s ease;
+    }
+
+    .question-card:hover {
+      border-color: #FF8A4C;
+    }
+
+    .q-title {
+      font-size: 16px;
+      font-weight: 600;
+      color: #2E241B;
+      display: flex;
+      align-items: baseline;
+      margin-bottom: 14px;
+    }
+    .q-num {
+      background: #FFEDE2;
+      color: #E6531E;
+      width: 24px;
+      height: 24px;
+      border-radius: 12px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 14px;
+      font-weight: 700;
+      margin-right: 10px;
+    }
+
+    /* 选项组 — 5选项 灵活适应 */
+    .options-group {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 6px;
+    }
+
+    .option-item {
+      flex: 1 0 auto;
+      min-width: 18%;
+      display: flex;
+      align-items: center;
+      background: #FFF8F2;
+      border-radius: 40px;
+      padding: 8px 6px;
+      border: 1px solid #FFDCC2;
+      transition: 0.1s;
+    }
+
+    .option-item input[type="radio"] {
+      appearance: none;
+      width: 18px;
+      height: 18px;
+      border: 2px solid #FF9E6B;
+      border-radius: 50%;
+      margin-right: 6px;
+      position: relative;
+      cursor: pointer;
+    }
+    .option-item input[type="radio"]:checked {
+      background-color: #FF6B3B;
+      border-color: #FF6B3B;
+      box-shadow: inset 0 0 0 4px white;
+    }
+    .option-item label {
+      font-size: 13px;
+      font-weight: 500;
+      color: #4A3A2A;
+      flex: 1;
+      margin-right: 2px;
+      word-break: break-word;
+    }
+
+    /* 生成报告按钮 — 大橙 */
+    .gen-btn {
+      background: linear-gradient(145deg, #FF7F3F, #FF5E2E);
+      border: none;
+      padding: 18px 20px;
+      width: 100%;
+      border-radius: 60px;
+      color: white;
+      font-size: 20px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      margin: 16px 0 20px;
+      box-shadow: 0 12px 0 #B83E1A, 0 6px 16px rgba(255, 90, 0, 0.3);
+      transition: 0.06s;
+      cursor: pointer;
+      border: 1px solid #FFBD8C;
+    }
+    .gen-btn:active {
+      transform: translateY(6px);
+      box-shadow: 0 6px 0 #B83E1A, 0 10px 20px rgba(255, 90, 0, 0.2);
+    }
+
+    /* ———— 报告专区 (橙色基因) ———— */
+    .report-container {
+      margin-top: 32px;
+      background: #FFFBF7;
+      border-radius: 32px;
+      padding: 24px 20px 20px;
+      border: 2px solid #FFB185;
+      box-shadow: 0 12px 0 #F18F4A;
+      position: relative;
+    }
+
+    .report-badge {
+      position: absolute;
+      top: -14px;
+      left: 20px;
+      background: #FF6B3B;
+      color: white;
+      padding: 6px 24px;
+      border-radius: 40px;
+      font-size: 16px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      box-shadow: 0 4px 0 #A63C1E;
+    }
+
+    .report-title {
+      font-size: 22px;
+      font-weight: 800;
+      color: #3B291C;
+      margin-top: 8px;
+      margin-bottom: 16px;
+      display: flex;
+      justify-content: space-between;
+    }
+    .report-title span {
+      color: #FF6B3B;
+      font-size: 16px;
+      background: #FFE9DC;
+      padding: 5px 12px;
+      border-radius: 30px;
+      font-weight: 600;
+    }
+
+    /* 结论卡片：总结论+细分 */
+    .conclusion-box {
+      background: white;
+      border-radius: 24px;
+      padding: 20px 18px;
+      border: 1px solid #FFD7B3;
+      margin-bottom: 24px;
+    }
+
+    .total-score {
+      background: #FFEEE5;
+      border-radius: 20px;
+      padding: 16px;
+      margin-bottom: 18px;
+    }
+
+    .total-label {
+      font-size: 14px;
+      color: #855A3C;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      font-weight: 600;
+    }
+
+    .total-value {
+      display: flex;
+      align-items: baseline;
+      gap: 8px;
+      margin-top: 4px;
+    }
+    .total-num {
+      font-size: 44px;
+      font-weight: 800;
+      color: #3F2C1B;
+      line-height: 1;
+    }
+    .total-unit {
+      font-size: 18px;
+      color: #B3562C;
+      font-weight: 600;
+    }
+    .total-desc {
+      font-size: 16px;
+      font-weight: 700;
+      color: #D6451A;
+      background: #FFD9C2;
+      display: inline-block;
+      padding: 5px 18px;
+      border-radius: 50px;
+      margin-top: 10px;
+    }
+
+    /* 三维度卡片 */
+    .dimension-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    .dim-item {
+      background: #FEF6F0;
+      border-radius: 18px;
+      padding: 14px 16px;
+      border-left: 12px solid;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.02);
+    }
+    .dim-header {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 6px;
+    }
+    .dim-name {
+      font-weight: 700;
+      font-size: 17px;
+      color: #32241C;
+    }
+    .dim-score {
+      font-weight: 800;
+      font-size: 20px;
+      color: #EA601E;
+    }
+    .dim-unit {
+      font-size: 14px;
+      font-weight: 500;
+      color: #956B4E;
+    }
+    .dim-bar-bg {
+      width: 100%;
+      height: 8px;
+      background: #FFDBCB;
+      border-radius: 10px;
+      margin: 10px 0 6px;
+    }
+    .dim-bar-fill {
+      height: 8px;
+      background: linear-gradient(90deg, #FF9966, #FF5E2E);
+      border-radius: 10px;
+      width: 0%;
+    }
+    .dim-comment {
+      font-size: 14px;
+      color: #7C5F4B;
+      display: flex;
+      justify-content: space-between;
+    }
+    .eng-hint {
+      font-family: 'SF Mono', monospace;
+      color: #C56C3C;
+      font-size: 12px;
+      font-style: italic;
+    }
+
+    /* 保存长图按钮 + 联系方式 (VIP热线) */
+    .save-area {
+      margin-top: 28px;
+      text-align: center;
+    }
+    .save-btn {
+      background: #2C1F16;
+      border: none;
+      padding: 16px 20px;
+      border-radius: 60px;
+      color: #FFDBC2;
+      font-size: 20px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      width: 100%;
+      border: 2px solid #FFA25C;
+      box-shadow: 0 8px 0 #0F0B08;
+      cursor: pointer;
+      transition: 0.06s;
+    }
+    .save-btn:active {
+      transform: translateY(6px);
+      box-shadow: 0 2px 0 #0F0B08;
+    }
+    .contact-info {
+      margin-top: 16px;
+      background: #FFEBD9;
+      padding: 16px 12px;
+      border-radius: 20px;
+      font-size: 16px;
+      font-weight: 600;
+      color: #4E362C;
+      border: 1px dashed #FF8755;
+    }
+    .contact-info strong {
+      color: #D8481A;
+    }
+    .contact-info span {
+      background: white;
+      padding: 5px 12px;
+      border-radius: 30px;
+      display: inline-block;
+      margin: 4px 4px;
+      font-family: monospace;
+      font-size: 17px;
+      border: 1px solid #FFA56E;
+    }
+
+    hr {
+      margin: 20px 0 10px;
+      border: 1px solid #FFC8A2;
+    }
+    .footer-note {
+      color: #A65A2E;
+      font-size: 13px;
+      text-align: center;
+    }
+
+    /* 提醒未选 */
+    .warning-tip {
+      color: #D83A00;
+      font-size: 15px;
+      background: #FFF0E3;
+      padding: 12px;
+      border-radius: 40px;
+      margin: 6px 0;
+    }
+
+    /* 移动优化 */
+    @media (max-width: 380px) {
+      .option-item label { font-size: 11px; }
+      .option-item { padding: 6px 3px; }
+    }
+  </style>
+</head>
+<body>
+<div class="main-app">
+
+  <!-- 橙色头部 VIP专属标识 -->
+  <div class="hero">
+    <div class="vip-tag">舒伯生涯学院 · VIP专属</div>
+    <h1>家长焦虑现状<br>诊断</h1>
+    <p>🚩 高一 → 高三 · 10个维度透视焦虑</p>
+  </div>
+
+  <!-- 10个单选题区域，每个题目name q1~q10 -->
+  <div class="question-section">
+    <div class="section-title">
+      <span>📋 核心焦虑自评</span> 
+      <small style="color:#9A6B4D;">(单选, 按真实感受)</small>
+    </div>
+
+    <!-- 动态生成10题，硬编码保证符合维度 -->
+    <!-- 升学焦虑 Q1 Q4 Q7 Q10 / 心理焦虑 Q2 Q5 Q8 / 信息差焦虑 Q3 Q6 Q9 -->
+    <div id="questions-container">
+      <!-- 1 -->
+      <div class="question-card">
+        <div class="q-title"><span class="q-num">1</span>您对孩子目前成绩达到理想大学录取线的信心如何？</div>
+        <div class="options-group">
+          <div class="option-item"><input type="radio" name="q1" value="5" id="q1_a"><label for="q1_a">非常没信心</label></div>
+          <div class="option-item"><input type="radio" name="q1" value="4" id="q1_b"><label for="q1_b">比较没信心</label></div>
+          <div class="option-item"><input type="radio" name="q1" value="3" id="q1_c"><label for="q1_c">一般</label></div>
+          <div class="option-item"><input type="radio" name="q1" value="2" id="q1_d"><label for="q1_d">比较有信心</label></div>
+          <div class="option-item"><input type="radio" name="q1" value="1" id="q1_e"><label for="q1_e">非常有信心</label></div>
+        </div>
+      </div>
+      <!-- 2 心理 -->
+      <div class="question-card">
+        <div class="q-title"><span class="q-num">2</span>您对孩子在校的情绪状态感到？</div>
+        <div class="options-group">
+          <div class="option-item"><input type="radio" name="q2" value="5" id="q2_a"><label for="q2_a">非常担忧</label></div>
+          <div class="option-item"><input type="radio" name="q2" value="4" id="q2_b"><label for="q2_b">比较担忧</label></div>
+          <div class="option-item"><input type="radio" name="q2" value="3" id="q2_c"><label for="q2_c">一般</label></div>
+          <div class="option-item"><input type="radio" name="q2" value="2" id="q2_d"><label for="q2_d">不太担忧</label></div>
+          <div class="option-item"><input type="radio" name="q2" value="1" id="q2_e"><label for="q2_e">完全不担忧</label></div>
+        </div>
+      </div>
+      <!-- 3 信息差 -->
+      <div class="question-card">
+        <div class="q-title"><span class="q-num">3</span>您对广东省新高考选科要求的了解程度？</div>
+        <div class="options-group">
+          <div class="option-item"><input type="radio" name="q3" value="5" id="q3_a"><label for="q3_a">完全不了解</label></div>
+          <div class="option-item"><input type="radio" name="q3" value="4" id="q3_b"><label for="q3_b">不太了解</label></div>
+          <div class="option-item"><input type="radio" name="q3" value="3" id="q3_c"><label for="q3_c">一般</label></div>
+          <div class="option-item"><input type="radio" name="q3" value="2" id="q3_d"><label for="q3_d">比较了解</label></div>
+          <div class="option-item"><input type="radio" name="q3" value="1" id="q3_e"><label for="q3_e">非常了解</label></div>
+        </div>
+      </div>
+      <!-- 4 升学 -->
+      <div class="question-card">
+        <div class="q-title"><span class="q-num">4</span>您是否担心孩子错过理想的升学路径（如综评）？</div>
+        <div class="options-group">
+          <div class="option-item"><input type="radio" name="q4" value="5" id="q4_a"><label for="q4_a">非常担心</label></div>
+          <div class="option-item"><input type="radio" name="q4" value="4" id="q4_b"><label for="q4_b">比较担心</label></div>
+          <div class="option-item"><input type="radio" name="q4" value="3" id="q4_c"><label for="q4_c">一般</label></div>
+          <div class="option-item"><input type="radio" name="q4" value="2" id="q4_d"><label for="q4_d">不太担心</label></div>
+          <div class="option-item"><input type="radio" name="q4" value="1" id="q4_e"><label for="q4_e">完全不担心</label></div>
+        </div>
+      </div>
+      <!-- 5 心理 -->
+      <div class="question-card">
+        <div class="q-title"><span class="q-num">5</span>孩子近期是否因压力影响睡眠/饮食？</div>
+        <div class="options-group">
+          <div class="option-item"><input type="radio" name="q5" value="5" id="q5_a"><label for="q5_a">非常受影响</label></div>
+          <div class="option-item"><input type="radio" name="q5" value="4" id="q5_b"><label for="q5_b">较大影响</label></div>
+          <div class="option-item"><input type="radio" name="q5" value="3" id="q5_c"><label for="q5_c">一般</label></div>
+          <div class="option-item"><input type="radio" name="q5" value="2" id="q5_d"><label for="q5_d">较少影响</label></div>
+          <div class="option-item"><input type="radio" name="q5" value="1" id="q5_e"><label for="q5_e">完全无影响</label></div>
+        </div>
+      </div>
+      <!-- 6 信息差 -->
+      <div class="question-card">
+        <div class="q-title"><span class="q-num">6</span>您清楚“强基计划”报名条件及流程吗？</div>
+        <div class="options-group">
+          <div class="option-item"><input type="radio" name="q6" value="5" id="q6_a"><label for="q6_a">完全不清楚</label></div>
+          <div class="option-item"><input type="radio" name="q6" value="4" id="q6_b"><label for="q6_b">不太清楚</label></div>
+          <div class="option-item"><input type="radio" name="q6" value="3" id="q6_c"><label for="q6_c">一般</label></div>
+          <div class="option-item"><input type="radio" name="q6" value="2" id="q6_d"><label for="q6_d">比较清楚</label></div>
+          <div class="option-item"><input type="radio" name="q6" value="1" id="q6_e"><label for="q6_e">非常清楚</label></div>
+        </div>
+      </div>
+      <!-- 7 升学 -->
+      <div class="question-card">
+        <div class="q-title"><span class="q-num">7</span>面对高中各阶段考试，您是否感到焦虑？</div>
+        <div class="options-group">
+          <div class="option-item"><input type="radio" name="q7" value="5" id="q7_a"><label for="q7_a">总是焦虑</label></div>
+          <div class="option-item"><input type="radio" name="q7" value="4" id="q7_b"><label for="q7_b">经常焦虑</label></div>
+          <div class="option-item"><input type="radio" name="q7" value="3" id="q7_c"><label for="q7_c">有时焦虑</label></div>
+          <div class="option-item"><input type="radio" name="q7" value="2" id="q7_d"><label for="q7_d">很少焦虑</label></div>
+          <div class="option-item"><input type="radio" name="q7" value="1" id="q7_e"><label for="q7_e">从不焦虑</label></div>
+        </div>
+      </div>
+      <!-- 8 心理 -->
+      <div class="question-card">
+        <div class="q-title"><span class="q-num">8</span>您对孩子抗挫折能力的评价是？</div>
+        <div class="options-group">
+          <div class="option-item"><input type="radio" name="q8" value="5" id="q8_a"><label for="q8_a">非常弱</label></div>
+          <div class="option-item"><input type="radio" name="q8" value="4" id="q8_b"><label for="q8_b">比较弱</label></div>
+          <div class="option-item"><input type="radio" name="q8" value="3" id="q8_c"><label for="q8_c">一般</label></div>
+          <div class="option-item"><input type="radio" name="q8" value="2" id="q8_d"><label for="q8_d">比较强</label></div>
+          <div class="option-item"><input type="radio" name="q8" value="1" id="q8_e"><label for="q8_e">非常强</label></div>
+        </div>
+      </div>
+      <!-- 9 信息差 -->
+      <div class="question-card">
+        <div class="q-title"><span class="q-num">9</span>您平时主动获取高考资讯的频率？</div>
+        <div class="options-group">
+          <div class="option-item"><input type="radio" name="q9" value="5" id="q9_a"><label for="q9_a">从不主动</label></div>
+          <div class="option-item"><input type="radio" name="q9" value="4" id="q9_b"><label for="q9_b">偶尔获取</label></div>
+          <div class="option-item"><input type="radio" name="q9" value="3" id="q9_c"><label for="q9_c">一般</label></div>
+          <div class="option-item"><input type="radio" name="q9" value="2" id="q9_d"><label for="q9_d">经常获取</label></div>
+          <div class="option-item"><input type="radio" name="q9" value="1" id="q9_e"><label for="q9_e">总是获取</label></div>
+        </div>
+      </div>
+      <!-- 10 升学 -->
+      <div class="question-card">
+        <div class="q-title"><span class="q-num">10</span>您对孩子未来的就业前景感到？</div>
+        <div class="options-group">
+          <div class="option-item"><input type="radio" name="q10" value="5" id="q10_a"><label for="q10_a">非常担忧</label></div>
+          <div class="option-item"><input type="radio" name="q10" value="4" id="q10_b"><label for="q10_b">比较担忧</label></div>
+          <div class="option-item"><input type="radio" name="q10" value="3" id="q10_c"><label for="q10_c">一般</label></div>
+          <div class="option-item"><input type="radio" name="q10" value="2" id="q10_d"><label for="q10_d">不太担忧</label></div>
+          <div class="option-item"><input type="radio" name="q10" value="1" id="q10_e"><label for="q10_e">完全不担忧</label></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 生成报告 大按钮 -->
+    <button class="gen-btn" id="generateReportBtn">🔍 生成我的焦虑报告</button>
+    <div id="warningMsg" style="min-height: 20px;"></div>
+  </div>
+
+  <!-- ========= 报告区块 (专属长图区域) ========= -->
+  <div id="reportContainer" class="report-container">
+    <div class="report-badge">📊 VIP 诊断报告</div>
+    <div class="report-title">
+     舒伯生涯·焦虑解读
+      <span>需1v1解析</span>
+    </div>
+    
+    <!-- 动态报告内容会填充到这里 -->
+    <div id="dynamicReportContent">
+      <!-- 初始状态: 引导生成报告 -->
+      <div style="background: #FFF4E5; border-radius: 20px; padding: 30px 18px; text-align: center; color: #70472F;">
+        <span style="font-size: 40px;">🧡</span>
+        <p style="margin-top: 16px; font-weight: 500;">完成上方10道题，点击「生成报告」<br>获取您的专属焦虑画像</p>
+      </div>
+    </div>
+
+    <!-- 保存长图按钮 & 联系方式（固定于报告底部） -->
+    <div class="save-area">
+      <button class="save-btn" id="saveReportBtn">📸 保存长图 · 分享报告</button>
+      <!-- 按钮下方标注联系方式（电话） -->
+      <div class="contact-info">
+        <div style="margin-bottom: 8px; font-size: 15px;">📞 解读联系 (高考规划·综评强基)</div>
+        <span>13632-211-985 (旺旺老师)</span>
+        <span>13560-211-985 (李老师)</span>
+        <div style="margin-top: 12px; font-size: 13px; color: #A1421C;">* 长图含报告及联系方式，保存后随时咨询</div>
+      </div>
+    </div>
+  </div>
+  <div class="footer-note">舒伯生涯学院 · 陪跑高中每一程</div>
+</div>
+
+<script>
+  (function() {
+    "use strict";
+
+    // 维度定义：升学焦虑：1,4,7,10；心理焦虑：2,5,8；信息差焦虑：3,6,9
+    const DIMENSIONS = {
+      academic: [1,4,7,10],
+      mental: [2,5,8],
+      info: [3,6,9]
+    };
+
+    // 获取所有单选组的选中值
+    function getAllScores() {
+      let scores = {};
+      for (let i = 1; i <= 10; i++) {
+        let radios = document.getElementsByName('q' + i);
+        let selected = null;
+        for (let r of radios) {
+          if (r.checked) {
+            selected = parseInt(r.value);
+            break;
+          }
+        }
+        scores[i] = selected;  // 可能为null
+      }
+      return scores;
+    }
+
+    // 计算各维度平均分(1~5)
+    function computeDimAvg(scores) {
+      let dimResult = { academic: 0, mental: 0, info: 0 };
+      let acaSum = 0, acaCount = 0;
+      DIMENSIONS.academic.forEach(q => { if(scores[q]) { acaSum += scores[q]; acaCount++; } });
+      dimResult.academic = acaCount ? (acaSum / acaCount) : 0;
+
+      let menSum = 0, menCount = 0;
+      DIMENSIONS.mental.forEach(q => { if(scores[q]) { menSum += scores[q]; menCount++; } });
+      dimResult.mental = menCount ? (menSum / menCount) : 0;
+
+      let infoSum = 0, infoCount = 0;
+      DIMENSIONS.info.forEach(q => { if(scores[q]) { infoSum += scores[q]; infoCount++; } });
+      dimResult.info = infoCount ? (infoSum / infoCount) : 0;
+      return dimResult;
+    }
+
+    // 总体平均分 (所有已答)
+    function totalAvg(scores) {
+      let sum = 0, count = 0;
+      for (let i=1; i<=10; i++) {
+        if (scores[i]) { sum += scores[i]; count++; }
+      }
+      return count ? sum/count : 0;
+    }
+
+    // 生成报告并渲染
+    function renderReport() {
+      let scores = getAllScores();
+      // 检查是否全部完成
+      let allSelected = true;
+      for (let i=1; i<=10; i++) {
+        if (scores[i] === null || scores[i] === undefined) {
+          allSelected = false;
+          break;
+        }
+      }
+      if (!allSelected) {
+        document.getElementById('warningMsg').innerHTML = '<div class="warning-tip">⚠️ 还有题目未选择，请完成全部10道题</div>';
+        return;
+      } else {
+        document.getElementById('warningMsg').innerHTML = '';
+      }
+
+      // 计算得分
+      let dimAvg = computeDimAvg(scores);
+      let totalAvgScore = totalAvg(scores);
+      // 转成10分制展示
+      let total10 = (totalAvgScore * 2).toFixed(1);
+      
+      // 定义等级描述
+      function levelDesc(score) {
+        if (score >= 4) return '高焦虑 · High';
+        if (score >= 3) return '中度焦虑 · Moderate';
+        return '轻度焦虑 · Mild';
+      }
+      let totalLevel = levelDesc(totalAvgScore);
+
+      // 维度中文名与颜色等
+      let dimData = [
+        { key: 'academic', name: '升学焦虑', nameEn: 'Academic Anxiety', color: '#C1532E', fillColor: '#FF8855' },
+        { key: 'mental', name: '心理焦虑', nameEn: 'Mental Anxiety', color: '#3D7E6B', fillColor: '#42A58C' },
+        { key: 'info', name: '信息差焦虑', nameEn: 'Info Gap Anxiety', color: '#B9783C', fillColor: '#E8934A' }
+      ];
+
+      // 构造报告HTML
+      let html = `
+        <div class="conclusion-box">
+          <div class="total-score">
+            <div class="total-label">🧾 综合焦虑指数 · GAD-X</div>
+            <div class="total-value">
+              <span class="total-num">${total10}</span><span class="total-unit">/10</span>
+            </div>
+            <div class="total-desc">${totalLevel} · 需定向解读</div>
+            <p style="margin-top: 14px; color:#4D3429; font-size: 15px; background: white; padding: 12px; border-radius: 16px; border:1px solid #FFC6A7;">
+              <strong>🔎 总结论</strong>：您的焦虑综合指数 ${total10}分，${totalLevel}。<br>
+              其中升学焦虑、信息不对称为主要压力源，建议结合孩子年级精准规划。完整解读需结合孩子成绩、选科及意向，请联系生涯规划师。
+            </p>
+          </div>
+          
+          <div class="dimension-grid">
+      `;
+      
+      // 添加三个维度
+      dimData.forEach(d => {
+        let rawScore = dimAvg[d.key];
+        let percent = (rawScore / 5) * 100; // 进度条宽度比例
+        let dimLevel = levelDesc(rawScore);
+        let engWord = d.nameEn;
+        html += `
+          <div class="dim-item" style="border-left-color: ${d.color};">
+            <div class="dim-header">
+              <span class="dim-name">${d.name} · <span style="font-size:13px;">${engWord}</span></span>
+              <span class="dim-score">${rawScore.toFixed(1)}<span class="dim-unit">/5</span></span>
+            </div>
+            <div class="dim-bar-bg"><div class="dim-bar-fill" style="width: ${percent}%; background: ${d.fillColor};"></div></div>
+            <div class="dim-comment">
+              <span>${dimLevel}</span>
+              <span class="eng-hint">CRITICAL</span>
+            </div>
+            <p style="font-size: 13.5px; color: #604434; margin-top: 10px; background: rgba(255,235,220,0.6); padding: 8px; border-radius: 12px;">
+              ${d.key === 'academic' ? '📈 对大学录取、升学路径信心波动，易产生迷茫' : d.key === 'mental' ? '🧠 孩子心理韧性/情绪需关注，家庭支持可提升' : '📡 政策资讯盲区较多，增加决策风险'}
+            </p>
+          </div>
+        `;
+      });
+
+      html += `
+          </div> <!-- 维度网格结束 -->
+          <div style="margin-top: 20px; padding: 12px 16px; background: #FEE8DA; border-radius: 18px; border: 1px dashed #FF8555;">
+            <span style="font-weight: 800; color:#B3401A;">ⓘ 细分解读 · 需规划师1v1</span>
+            <p style="font-size: 14.5px; margin-top: 8px; color:#3B2C21;">
+              您的升学焦虑得分 ${dimAvg.academic.toFixed(1)}，处于${levelDesc(dimAvg.academic)}；心理焦虑 ${dimAvg.mental.toFixed(1)}；信息差焦虑 ${dimAvg.info.toFixed(1)}。不同年级策略差异大，立刻联系老师获取《年级专属缓解方案》。
+            </p>
+          </div>
+        </div>  <!-- 结束conclusion-box -->
+      `;
+
+      // 插入dynamicReportContent
+      document.getElementById('dynamicReportContent').innerHTML = html;
+      
+      // 自动滚动到报告区 (体验)
+      setTimeout(() => {
+        document.getElementById('reportContainer').scrollIntoView({ behavior: 'smooth', block: 'center' });
+      }, 120);
+    }
+
+    // 绑定生成报告按钮
+    document.getElementById('generateReportBtn').addEventListener('click', function(e) {
+      renderReport();
+    });
+
+    // ----------------- 保存长图功能（截图reportContainer）--------------------
+    document.getElementById('saveReportBtn').addEventListener('click', function(e) {
+      let container = document.getElementById('reportContainer');
+      // 首先检查报告内容是否已生成，若还是初始占位，提示先出报告
+      let contentDiv = document.getElementById('dynamicReportContent');
+      let isPlaceholder = contentDiv.innerText.includes('完成上方10道题');
+      if (isPlaceholder) {
+        alert('请先完成题目并生成报告，再保存长图~');
+        return;
+      }
+
+      // 使用html2canvas绘制
+      html2canvas(container, {
+        scale: 1.8,              // 高清
+        backgroundColor: '#FFFBF7',
+        allowTaint: false,
+        useCORS: true,
+        logging: false
+      }).then(canvas => {
+        // 创建下载链接
+        let imgData = canvas.toDataURL('image/png');
+        let link = document.createElement('a');
+        link.download = '舒伯生涯_焦虑诊断报告.png';
+        link.href = imgData;
+        link.click();
+      }).catch(error => {
+        console.error('截图失败', error);
+        alert('长图生成失败，可尝试刷新或截屏保存。感谢支持！');
+      });
+    });
+
+    // 初始状态：如果有已选中的？无预设。 但为了体验，可以任意，不做默认
+
+    // 防止点击保存按钮被截图时触发冒泡 (但无伤大雅)
+  })();
+</script>
+
+<!-- 备注: 橙色活泼设计，10题维度清晰，报告含中英文专业术语，底部联系方式符合“解读联系” -->
+</body>
+</html>
